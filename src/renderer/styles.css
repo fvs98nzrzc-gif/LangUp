@@ -1,0 +1,177 @@
+/* LangUp — 极简风格（致敬 Jony Ive / Apple 设计语言）
+   原则：内容即界面；大量留白；发丝分隔线；排版驱动层级；克制的单一强调色。
+   主题：浅色默认；深色为 Apple 式纯黑 + 分层灰；跟随系统，可手动切换。 */
+:root {
+  color-scheme: light;
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --ink-3: #86868b;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --hairline-soft: rgba(0, 0, 0, 0.05);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --pill: #e8e8ed;
+  --pill-hover: #dedee3;
+  --good: #34c759;
+  --bad: #ff3b30;
+  --hover: rgba(0, 0, 0, 0.04);
+  --row-hover: rgba(0, 0, 0, 0.018);
+  --dot-idle: #c7c7cc;
+  --mask: rgba(0, 0, 0, 0.22);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+  --scroll: rgba(0, 0, 0, 0.16);
+  --scroll-hover: rgba(0, 0, 0, 0.28);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a6;
+  --ink-3: #8e8e93;
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-soft: rgba(255, 255, 255, 0.08);
+  --accent: #2997ff;
+  --accent-hover: #47a2ff;
+  --pill: #2c2c2e;
+  --pill-hover: #3a3a3c;
+  --good: #30d158;
+  --bad: #ff453a;
+  --hover: rgba(255, 255, 255, 0.06);
+  --row-hover: rgba(255, 255, 255, 0.03);
+  --dot-idle: #48484a;
+  --mask: rgba(0, 0, 0, 0.5);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  --scroll: rgba(255, 255, 255, 0.2);
+  --scroll-hover: rgba(255, 255, 255, 0.32);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: flex; flex-direction: column;
+  transition: background .25s ease, color .25s ease;
+}
+.wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 28px; }
+
+/* 顶栏 —— 安静、去装饰 */
+.topbar { padding: 56px 0 0; }
+.topbar .wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.brand h1 {
+  margin: 0; font-size: 32px; font-weight: 600; letter-spacing: -0.022em; line-height: 1.1;
+}
+.brand p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); font-weight: 400; }
+.top-actions { display: flex; align-items: center; gap: 6px; padding-top: 6px; flex: none; }
+
+.meta-line { padding: 18px 0 0; }
+.meta-line .wrap { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.meta-line code { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+.meta-line .sep { opacity: .5; }
+#countInfo { margin-left: auto; }
+
+/* 按钮 ——  pill 与文字按钮，无厚重边框 */
+.btn {
+  appearance: none; border: none; cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+  background: transparent; padding: 7px 12px; border-radius: 980px;
+  transition: background .18s ease, color .18s ease, opacity .18s ease;
+}
+.btn:hover { color: var(--ink); background: var(--hover); }
+.btn:disabled { opacity: .35; cursor: default; background: transparent; }
+.btn.primary { background: var(--accent); color: #fff; padding: 8px 18px; }
+.btn.primary:hover { background: var(--accent-hover); color: #fff; }
+.btn.pill { background: var(--pill); color: var(--accent); font-weight: 600; padding: 6px 16px; }
+.btn.pill:hover { background: var(--pill-hover); color: var(--accent); }
+.btn.link { padding: 6px 8px; font-weight: 400; }
+.btn.danger:hover { color: var(--bad); background: rgba(255,59,48,.08); }
+.btn.tiny { font-size: 12px; padding: 4px 10px; }
+
+/* 列表 —— 发丝分隔线 + 留白，取代卡片 */
+.section-cap { padding: 40px 0 6px; }
+.section-cap .wrap { font-size: 12px; letter-spacing: .04em; color: var(--ink-3); }
+.list { flex: 1; overflow: auto; padding-bottom: 24px; }
+.row {
+  position: relative; display: flex; align-items: center; gap: 18px;
+  padding: 22px 6px; border-bottom: 1px solid var(--hairline-soft);
+  transition: background .18s ease;
+}
+.row:first-child { border-top: 1px solid var(--hairline-soft); }
+.row:hover { background: var(--row-hover); }
+.row-main { flex: 1; min-width: 0; }
+.row-main h3 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.row-main p { margin: 3px 0 0; font-size: 13px; color: var(--ink-2); }
+.row-side { display: flex; align-items: center; gap: 14px; flex: none; }
+.ver { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+
+.state { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dot-idle); }
+.state.on { color: var(--ink-2); }
+.state.on::before { background: var(--good); }
+.state.busy { color: var(--accent); }
+.state.busy::before { background: var(--accent); animation: breathe 1.4s ease-in-out infinite; }
+.state.err { color: var(--bad); }
+.state.err::before { background: var(--bad); }
+@keyframes breathe { 50% { opacity: .25; } }
+
+.actions { display: flex; align-items: center; gap: 2px; }
+
+/* 进度 —— 极细线 */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; opacity: 0; transition: opacity .2s; }
+.progress.show { opacity: 1; }
+.progress > i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
+.phase { font-size: 11.5px; color: var(--ink-3); margin-top: 4px; min-height: 0; }
+.phase:empty { display: none; }
+
+/* 日志 —— 安静的页脚 */
+.console { border-top: 1px solid var(--hairline); background: var(--surface); flex: none; transition: background .25s ease; }
+.console-head { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.console-head .wrap { display: flex; align-items: center; gap: 10px; width: 100%; }
+.console-title { font-size: 12px; color: var(--ink-3); letter-spacing: .03em; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dot-idle); }
+.dot.on { background: var(--accent); animation: breathe 1.4s infinite; }
+.console-head .btn { margin-left: auto; }
+.console-body {
+  margin: 0; height: 132px; overflow: auto; padding: 4px 0 16px;
+  font-family: var(--mono); font-size: 11.5px; line-height: 1.7; color: var(--ink-2);
+  white-space: pre-wrap; word-break: break-all;
+}
+.console-body .l-err { color: var(--bad); }
+.console-body .l-ok { color: var(--ink); }
+.console-body .l-cmd { color: var(--accent); }
+
+/* 弹窗 —— 干净的薄板 */
+.modal-mask { position: fixed; inset: 0; background: var(--mask); backdrop-filter: blur(8px); display: grid; place-items: center; z-index: 20; }
+.modal-mask[hidden] { display: none; }
+.modal { width: min(560px, 92vw); max-height: 80vh; background: var(--surface); border-radius: 20px; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 12px; }
+.modal-head h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.modal-body { padding: 4px 24px 24px; overflow: auto; font-size: 13px; color: var(--ink-2); }
+.modal-body pre { background: var(--bg); border-radius: 12px; padding: 14px 16px; font-family: var(--mono); font-size: 12px; color: var(--ink); overflow: auto; }
+.doc-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hairline-soft); }
+.doc-row:last-child { border-bottom: none; }
+.doc-row .mark { width: 18px; text-align: center; font-size: 13px; }
+.doc-row .mark.ok { color: var(--good); }
+.doc-row .mark.bad { color: var(--bad); }
+.doc-row .dname { font-weight: 500; color: var(--ink); width: 64px; }
+.doc-row .dver { color: var(--ink-3); font-family: var(--mono); font-size: 12px; }
+.empty { color: var(--ink-3); padding: 16px 0; }
+.muted { color: var(--ink-3); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (max-width: 620px) {
+  .topbar .wrap { flex-direction: column; }
+  .row { flex-wrap: wrap; }
+  .row-side { width: 100%; justify-content: flex-end; }
+}

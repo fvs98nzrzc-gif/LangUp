@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>LangUp</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <h1>LangUp</h1>
+        <p>编程语言编译器与工具链，一键安装配置。</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnTheme" title="切换主题：自动 → 浅色 → 深色">自动</button>
+        <button class="btn" id="btnDoctor">体检</button>
+        <button class="btn" id="btnEnv">PATH</button>
+        <button class="btn" id="btnOpenRoot">目录</button>
+        <button class="btn primary" id="btnInstallAll">全部安装</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="meta-line">
+    <div class="wrap">
+      <span id="platformChip">检测平台…</span>
+      <span class="sep">·</span>
+      <code id="rootPath">…</code>
+      <span id="countInfo"></span>
+    </div>
+  </div>
+
+  <div class="section-cap"><div class="wrap">编译器与工具链</div></div>
+
+  <main class="list"><div class="wrap" id="grid"></div></main>
+
+  <section class="console">
+    <div class="console-head">
+      <div class="wrap">
+        <span class="console-title">日志</span>
+        <span class="dot" id="busyDot"></span>
+        <button class="btn tiny" id="btnClearLog">清空</button>
+      </div>
+    </div>
+    <div class="wrap"><pre class="console-body" id="log"></pre></div>
+  </section>
+
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">标题</h2>
+        <button class="btn tiny" id="modalClose">关闭</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

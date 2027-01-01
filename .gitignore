@@ -1,0 +1,11 @@
+node_modules/
+release/
+dist/
+build/
+boot.log
+preview*.png
+*.miora
+*.log
+.langup-test/
+.DS_Store
+Thumbs.db
