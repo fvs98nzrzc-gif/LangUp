@@ -10,6 +10,10 @@ on:
         description: "已存在的 tag，构建产物将上传到该 Release"
         required: true
         default: v1.0.0
+      ref:
+        description: "构建所用的分支或 commit（默认 main）"
+        required: false
+        default: main
   push:
     tags: ["v*"]
 
@@ -32,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.tag || github.ref }}
+          ref: ${{ github.event.inputs.ref || github.ref }}
 
       - uses: actions/setup-node@v4
         with:

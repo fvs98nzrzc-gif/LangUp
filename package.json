@@ -4,7 +4,10 @@
   "description": "跨平台图形界面工具：一键自动下载、校验、安装并配置编程语言编译器/工具链（Windows / macOS / Linux）",
   "main": "src/main.js",
   "license": "MIT",
-  "author": "langup contributors",
+  "author": {
+    "name": "langup contributors",
+    "email": "fvs98nzrzc-gif@users.noreply.github.com"
+  },
   "scripts": {
     "start": "electron .",
     "test": "node --test",
