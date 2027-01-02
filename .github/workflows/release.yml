@@ -47,9 +47,11 @@ jobs:
         run: npm ci
 
       - name: Build packages
-        run: npm run ${{ matrix.script }} -- ${{ matrix.args }}
+        run: npm run ${{ matrix.script }} -- ${{ matrix.args }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
+          # deb/zip 的 autoupdate 元数据需要 GitHub publisher 计算下载 URL
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload assets to Release
         env:
